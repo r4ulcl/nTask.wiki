@@ -61,3 +61,72 @@ $ ./nTask worker
 ### Custom Dockerfile
 
 Edit the `./worker/Dockerfile` file adding the needed tools for the modules. You can also modify the docker image, the default one is Kali. 
+
+
+## Usage API
+
+To use the API, you can access the Swagger web interface by using the `--swagger` flag on the manager. This allows you to manually perform queries and interact with the API.
+
+### Status Endpoint
+The `Status` endpoint provides general information about the nTask status. This includes the number of pending, running, completed, and deleted tasks, as well as the number of workers that are up and down.
+
+To retrieve the status, you can use the following `curl` command:
+
+``` bash
+curl -X 'GET' \
+  'https://$IP:$PORT/status' \
+  -H 'accept: application/json' \
+  -H 'Authorization: $AUTH'
+```
+
+<p align="center">
+  <img src="resources/nTask-swagger-status.png" style="width: 90%; height: 90%"/>
+</p>
+
+
+### Add Task Endpoint
+To add a task, you need to make a POST request to the `/task` endpoint. The request should include the necessary fields, such as the command, name, and priority.
+
+Here is an example `curl` command for adding a task:
+
+``` bash
+curl -X 'POST' \
+  'https://$IP:$PORT/task' \
+  -H 'accept: application/json' \
+  -H 'Authorization: $AUTH' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "command": [
+    {
+      "args": "Hello world",
+      "module": "echo"
+    }
+  ],
+  "name": "example Task",
+  "priority": 0
+}'
+```
+
+You should receive a response confirming that the task has been successfully added.
+
+<p align="center">
+  <img src="resources/nTask-swagger-addTask.png" style="width: 90%; height: 90%"/>
+</p>
+
+### Get Tasks Endpoint
+To retrieve a list of tasks based on certain criteria, you can use the `Get Tasks` endpoint. The endpoint allows you to filter tasks by name, status, and limit the number of results.
+
+Here is an example `curl` command for retrieving tasks filtering any tasks which contains `example` and status is `done`:
+
+```bash
+curl -X 'GET' \
+  'https://$IP:$PORT/task?name=%25example%25&status=done&limit=10' \
+  -H 'accept: application/json' \
+  -H 'Authorization: $AUTH'
+```
+
+You will receive a response containing the tasks that match the specified criteria.
+
+<p align="center">
+  <img src="resources/nTask-swagger-getTasks.png" style="width: 90%; height: 90%"/>
+</p>
