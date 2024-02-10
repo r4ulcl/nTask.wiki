@@ -80,7 +80,7 @@ curl -X 'GET' \
 ```
 
 <p align="center">
-  <img src="resources/nTask-swagger-status.png" style="width: 90%; height: 90%"/>
+  <img src="https://github.com/r4ulcl/nTask/blob/main/resources/nTask-swagger-status.png" style="width: 90%; height: 90%"/>
 </p>
 
 
@@ -110,7 +110,7 @@ curl -X 'POST' \
 You should receive a response confirming that the task has been successfully added.
 
 <p align="center">
-  <img src="resources/nTask-swagger-addTask.png" style="width: 90%; height: 90%"/>
+  <img src="https://github.com/r4ulcl/nTask/blob/main/resources/nTask-swagger-addTask.png" style="width: 90%; height: 90%"/>
 </p>
 
 ### Get Tasks Endpoint
@@ -128,5 +128,5 @@ curl -X 'GET' \
 You will receive a response containing the tasks that match the specified criteria.
 
 <p align="center">
-  <img src="resources/nTask-swagger-getTasks.png" style="width: 90%; height: 90%"/>
+  <img src="https://github.com/r4ulcl/nTask/blob/main/resources/nTask-swagger-getTasks.png" style="width: 90%; height: 90%"/>
 </p>
